@@ -10,13 +10,15 @@ dotenv.config();
 connectDB();
 
 const app = express();
-app.use(cors());
+aapp.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true
+}));
 app.use(express.json());
 
 // Routes
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/subscriptions", subscriptionRoutes);
-
 
 // Error handler
 app.use(errorHandler);
